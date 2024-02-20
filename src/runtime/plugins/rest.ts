@@ -18,14 +18,12 @@ export default defineNuxtPlugin(() => {
   const restClient = directus.with(
     rest({
       onRequest: async (request) => {
-        if (config.auth.enabled) {
-          const accessToken = await useDirectusSession().getToken()
+        const accessToken = await useDirectusSession().getToken()
 
-          if (accessToken) {
-            request.headers = {
-              ...request.headers,
-              authorization: `Bearer ${accessToken}`
-            }
+        if (accessToken) {
+          request.headers = {
+            ...request.headers,
+            authorization: `Bearer ${accessToken}`
           }
         }
 
